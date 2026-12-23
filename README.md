@@ -17,7 +17,7 @@ App web instalable (PWA) para aprender aperturas en el móvil **sin conexión**.
 ## De dónde salen los datos
 
 - **Jugadas y porcentajes:** 702.139 partidas de Lichess de julio de 2014 (CC0), sin bala. «Principiante» es media de menos de 1500 en Lichess y «Avanzado», de 1700 o más; las partidas intermedias pesan una cuarta parte en ambos.
-- **Evaluaciones:** Stockfish 19, 800.000 nodos en las 2.000 posiciones más jugadas y 100.000 en el resto, propagadas hacia atrás por el árbol.
+- **Evaluaciones:** Stockfish 19, 800.000 nodos en las 2.000 posiciones más jugadas y 100.000 en el resto (en 80 posiciones al azar contrastadas a 1.000.000 de nodos, ninguna recomendación perdía más de un 5 %), propagadas hacia atrás por el árbol.
 - **Fuera del libro:** Stockfish 19 lite en el propio móvil, cerca de 1 segundo por jugada.
 - La «recomendada» es la más jugada entre las que pierden como mucho un 2 % de probabilidad de victoria respecto a la mejor.
 

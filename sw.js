@@ -1,6 +1,6 @@
 // Guarda toda la app para usarla sin conexión. Primero la copia guardada (en un avión no hay que esperar a la red).
 // Sube CACHE en cada cambio: así el móvil descarga la versión nueva y avisa.
-const PREFIJO = 'ajedrez-', CACHE = PREFIJO + 'v1.0';
+const PREFIJO = 'ajedrez-', CACHE = PREFIJO + 'v1.1';
 const PZ = ['wK', 'wQ', 'wR', 'wB', 'wN', 'wP', 'bK', 'bQ', 'bR', 'bB', 'bN', 'bP'].map(p => `piezas/${p}.svg`);
 const ARCHIVOS = ['./', 'index.html', 'app.css', 'reglas.js', 'ideas.js', 'tablero.js', 'motor.js', 'app.js', 'libro.json', 'manifest.webmanifest',
   'motor/stockfish-19-lite-single.js', 'motor/stockfish-19-lite-single.wasm', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png', ...PZ];

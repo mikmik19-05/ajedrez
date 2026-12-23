@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '1.0';          // súbela junto con CACHE en sw.js en cada cambio
+const VERSION = '1.1';          // súbela junto con CACHE en sw.js en cada cambio
 const R = window.Reglas, $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const normal = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
