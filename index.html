@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aperturas">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161714" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+<title>Aperturas de ajedrez</title>
+</head>
+<body>
+  <div id="avisoVersion" class="aviso" hidden>Hay una versión nueva. <button class="enlace" id="btnActualizar">Actualizar</button></div>
+  <main>
+    <section id="buscar" class="pantalla">
+      <div class="barra">
+        <input type="search" id="texto" placeholder="Buscar apertura por nombre" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Buscar apertura por nombre">
+        <div class="segmento" id="segColor"><button data-c="w">Blancas</button><button data-c="b">Negras</button></div>
+      </div>
+      <div id="zonaTablero">
+        <p class="ayuda" id="textoExplora"></p>
+        <div class="tablero" id="tabExplora"></div>
+        <div class="controles">
+          <button class="chip" id="exAtras">Deshacer</button>
+          <button class="chip" id="exInicio">Empezar de cero</button>
+          <button class="chip fuerte" id="exPractica">Practicar desde aquí</button>
+        </div>
+      </div>
+      <h2 id="tituloLista"></h2>
+      <div id="lista"></div>
+    </section>
+
+    <section id="entrenar" class="pantalla" hidden>
+      <div id="sinSesion" class="vacio-grande">
+        <h1>Entrenar</h1>
+        <p>Elige una apertura en <strong>Aperturas</strong> y la máquina jugará como rival. En cada turno verás tus mejores opciones.</p>
+        <button class="boton" id="irBuscar">Elegir apertura</button>
+      </div>
+      <div id="sesion" hidden>
+        <div class="columnas">
+          <div class="izq">
+            <div class="cabecera"><div><div id="nombreActual" class="nombre"></div><div id="subActual" class="sub"></div></div>
+              <div class="segmento" id="segModo"><button data-m="aprender">Aprender</button><button data-m="examen">Examen</button></div></div>
+            <div class="barraEval" id="barraEval" role="img"><i></i></div>
+            <div class="tablero" id="tabEntrena"></div>
+            <div class="controles">
+              <button class="chip" id="enAtras">Deshacer</button>
+              <button class="chip" id="enReinicia">Reiniciar</button>
+              <button class="chip" id="enLinea"></button>
+            </div>
+          </div>
+          <div class="der" id="panel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="progreso" class="pantalla" hidden></section>
+
+    <section id="ajustes" class="pantalla" hidden>
+      <h1>Ajustes</h1>
+      <div class="card"><strong id="estadoOffline">Comprobando…</strong><p class="ayuda" id="detalleOffline"></p></div>
+      <h2>Nivel del rival</h2>
+      <div class="card">
+        <div class="segmento ancho" id="segNivel"><button data-n="L">Principiante</button><button data-n="H">Avanzado</button></div>
+        <p class="ayuda" id="textoNivel"></p>
+      </div>
+      <h2>Letras de las piezas</h2>
+      <div class="card">
+        <div class="segmento ancho" id="segLetras"><button data-l="es">R D T A C</button><button data-l="en">K Q R B N</button></div>
+      </div>
+      <h2>De dónde salen los datos</h2>
+      <div class="card"><p class="ayuda">Los porcentajes salen de 702.139 partidas reales de Lichess (julio de 2014, sin partidas bala). Las evaluaciones están calculadas con Stockfish 19. Fuera del libro, el motor calcula en tu móvil y su análisis es menos profundo.</p>
+      <p class="ayuda">Nombres: lichess-org/chess-openings (CC0). Piezas: cburnett. Motor: <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a>. Código bajo GPLv3.</p></div>
+      <p class="version" id="version"></p>
+    </section>
+  </main>
+  <nav id="nav">
+    <button data-p="buscar">Aperturas</button><button data-p="entrenar">Entrenar</button><button data-p="progreso">Progreso</button><button data-p="ajustes">Ajustes</button>
+  </nav>
+  <dialog id="ficha"></dialog>
+  <dialog id="corona"><p>¿En qué pieza se convierte?</p><div class="coronas"></div></dialog>
+  <script src="reglas.js"></script>
+  <script src="ideas.js"></script>
+  <script src="tablero.js"></script>
+  <script src="motor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
